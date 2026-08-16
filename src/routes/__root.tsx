@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -143,9 +144,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isLoading = useRouterState({ select: (s) => s.status === "pending" });
 
   return (
     <QueryClientProvider client={queryClient}>
+      {isLoading && (
+        <div className="fixed inset-x-0 top-0 z-[100] h-1 overflow-hidden bg-primary/20">
+          <div className="animate-indeterminate h-full w-1/2 bg-primary rounded-full" />
+        </div>
+      )}
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1">
