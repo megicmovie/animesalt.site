@@ -89,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "AnimeSat" },
+      { name: "profiton-domain-verification", content: "26eb54b5956af1e5e533601097c5c178e32f1523d196bd8c2187f03107187a72" },
     ],
     links: [
       {
