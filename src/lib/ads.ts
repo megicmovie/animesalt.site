@@ -4,8 +4,8 @@
  */
 export const ADS = {
   enabled: true,
-  pops: { zone: "149536", src: "//zx.yeukyminbu.com/r2nSSIChce14A4/149536" },
-  shuffleBox: { zone: "147583", src: "//dj.jointsshott.com/spYhH3sABmj/147583" },
+  pops: { zone: "149536", src: "https://zx.yeukyminbu.com/r2nSSIChce14A4/149536" },
+  shuffleBox: { zone: "147583", src: "https://dj.jointsshott.com/spYhH3sABmj/147583" },
   smartlink: { zone: "149041", url: "https://ov.cabretpardao.com/i1wP5fE3sduOtBD/149041" },
 } as const;
 

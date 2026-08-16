@@ -115,12 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
       },
     ],
-    scripts: ADS.enabled
-      ? [
-          { src: ADS.pops.src, async: true, type: "text/javascript" },
-          { src: ADS.shuffleBox.src, async: true, type: "text/javascript" },
-        ]
-      : [],
+    scripts: [],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -132,6 +127,12 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {ADS.enabled && (
+          <>
+            <script data-cfasync="false" async type="text/javascript" src={ADS.pops.src} />
+            <script data-cfasync="false" async type="text/javascript" src={ADS.shuffleBox.src} />
+          </>
+        )}
         <HeadContent />
       </head>
       <body>
