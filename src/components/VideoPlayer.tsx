@@ -23,6 +23,7 @@ export function VideoPlayer({
 }) {
   const [activeId, setActiveId] = useState<number | null>(sources[0]?.id ?? null);
   const [started, setStarted] = useState(false);
+  const [playClicks, setPlayClicks] = useState(0);
 
   const active = useMemo(
     () => sources.find((source) => source.id === activeId) ?? sources[0] ?? null,
@@ -69,7 +70,13 @@ export function VideoPlayer({
         ) : (
           <button
             type="button"
-            onClick={() => setStarted(true)}
+            onClick={() => {
+              if (playClicks < 3) {
+                setPlayClicks((c) => c + 1);
+              } else {
+                setStarted(true);
+              }
+            }}
             className="group relative h-full w-full"
             aria-label={`Play ${title}`}
           >
